@@ -1,59 +1,21 @@
-{{ define "main" }}
-  {{ $posts := where .Site.RegularPages "Section" "posts" }}
-  {{ $posts = where $posts "Params.draft" "ne" true }}
-
-  <section class="az-home-writing az-list-shell az-list-shell--home">
-    <div class="az-section-head">
-      <h2>Writing</h2>
-      <a href="{{ "/posts/" | relLangURL }}">All posts</a>
-    </div>
-    <div class="az-post-list">
-      {{ range first 8 $posts.ByDate.Reverse }}
-        {{ partial "post-row.html" . }}
-      {{ else }}
-        <p class="az-empty">还没有文章。你可以前往 <a href="/admin/">Admin</a> 新建第一篇。</p>
-      {{ end }}
-    </div>
-  </section>
-
-  <script>
-    (function () {
-      var input = document.getElementById("az-site-search");
-      var status = document.getElementById("az-search-status");
-      var rows = Array.prototype.slice.call(document.querySelectorAll(".az-post-row"));
-
-      function normalize(value) {
-        return (value || "").toString().trim().toLowerCase();
-      }
-
-      function searchable(row) {
-        return [
-          row.dataset.title,
-          row.dataset.summary,
-          row.dataset.tags,
-          row.dataset.categories
-        ].join(" ").toLowerCase();
-      }
-
-      function applyFilters() {
-        var query = normalize(input && input.value);
-        var visible = 0;
-
-        rows.forEach(function (row) {
-          var show = !query || searchable(row).indexOf(query) !== -1;
-          row.hidden = !show;
-          if (show) visible += 1;
-        });
-
-        if (status) {
-          status.textContent = query ? visible + " 篇匹配" : rows.length + " 篇文章";
-        }
-      }
-
-      if (input) {
-        input.addEventListener("input", applyFilters);
-        applyFilters();
-      }
-    })();
-  </script>
-{{ end }}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AxerZone 文字阅读</title>
+</head>
+<body>
+<h1>山间的一天</h1>
+<p>清晨，山谷里起了一层薄雾。小镇还没有完全醒来，只有街口的早点铺亮着灯。林远推开木门，听见水壶在炉子上轻轻作响。他给自己倒了一杯温水，把昨晚没看完的书放进背包，准备沿着河边走到山脚，看看那条很久没有去过的小路。</p>
+<p>河水比夏天清了一些，石头露出水面，岸边的草叶挂着露珠。一个老人坐在桥头修补竹篮，脚边放着几根削好的竹条。林远停下来问路，老人抬手指向远处，说顺着田埂一直走，经过两棵大树，就能看见上山的石阶，不用着急。</p>
+<p>走过菜地时，太阳刚从屋顶后面升起。有人提着水桶浇菜，有人把洗好的衣服晾在院子里。一只黄狗跟了他几步，发现他没有食物，又慢慢跑回门边。那些平常得不能再平常的声音，让他忽然觉得，这一天不需要安排得太满。</p>
+<p>石阶已经有些年头，边缘长着青苔。林远放慢脚步，沿着干燥的地方向上走。风从树叶之间穿过，带来泥土和松针的气味。他在一个转弯处坐下，翻开书，却没有马上读，只看着阳光一点点落在脚边，听远处的鸟互相回应。</p>
+<p>半山腰有一间小茶棚，屋檐下摆着三张桌子。守茶棚的阿姨正在择豆角，见他过来，便倒了一碗热茶。茶叶不贵，喝起来带一点苦，过后却有淡淡的甜。桌上放着一本旧册子，里面记着来往行人留下的天气、路线和零碎的心情。</p>
+<p>他翻到其中一页，看见有人写道：今天没有走到山顶，但在路上看见一朵很小的花。旁边另一个人补了一句：我也看见了，它长在第三道弯的石缝里。林远笑了笑，突然很想找到那朵花，也许它早已谢了，也许那里还有新的花开。</p>
+<p>第三道弯比想象中近。石缝里的确有几片绿叶，旁边是一朵淡紫色的小花，花瓣被风吹得轻轻摇动。他没有伸手去摘，只蹲下来仔细看了一会儿。原来一件小事被人记住之后，还能越过许多个普通日子，让另一个陌生人停下脚步。</p>
+<p>到了山顶，雾已经散开。小镇的屋顶、河上的桥和远处的田地，都安静地铺在眼前。他拿出带来的面包，分成小块慢慢吃。手机被留在背包里，没有消息提醒，也没有需要立刻回答的问题。天空很高，一片云正缓缓越过山脊。</p>
+<p>下午回到茶棚时，他在旧册子上写下：花还在，今天有风。阿姨看了一眼，说这山上的花一年一年都会开，路也是有人走着才清楚。林远把笔放回原处，向她道谢。下山的路似乎短了些，可能是因为他已经记得那些弯，也记得哪里有青苔。</p>
+<p>傍晚，小镇又升起炊烟。桥头的老人收好了竹篮，早点铺换上了晚饭的招牌。林远回到家，把书放在窗边，给自己煮了一碗面。今天没有发生什么大事，但他愿意把这一天记下来：走了一段路，喝了一碗茶，看过一朵花，然后平平安安地回家。</p>
+</body>
+</html>
