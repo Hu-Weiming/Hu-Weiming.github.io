@@ -46,6 +46,11 @@ jobs:
         run: |
           hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
+      - name: Publish the standalone reader unchanged at both URLs
+        run: |
+          cp static/reading/index.html public/reading/index.html
+          cp static/reading/index.html public/index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
